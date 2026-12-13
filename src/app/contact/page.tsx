@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
+  title: "Contact Septic Pumping Quote",
+};
 
 export default function ContactPage() {
   return (

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 
-export const metadata: Metadata = { title: "How It Works" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/how-it-works" },
+  title: "How Septic Quote Requests Work",
+};
 
 export default function HowItWorksPage() {
   return (

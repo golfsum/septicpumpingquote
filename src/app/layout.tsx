@@ -20,18 +20,14 @@ const sans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Local Septic Service Quotes`,
+    default: `${siteConfig.name} | Pumping Costs & Local Services`,
     template: `%s`,
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     siteName: siteConfig.name,
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
   },
 };
 

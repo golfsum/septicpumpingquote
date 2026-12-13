@@ -19,11 +19,6 @@ export function websiteSchema() {
     "@type": "WebSite",
     name: siteConfig.name,
     url: siteConfig.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${siteConfig.url}/?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 
@@ -72,14 +67,11 @@ export function servicePageSchema(page: SeoPageContent) {
       areaServed: page.city
         ? { "@type": "City", name: page.city }
         : undefined,
-      provider: {
-        "@type": "Organization",
-        name: siteConfig.name,
-        url: siteConfig.url,
-        logo: `${siteConfig.url}/logo.svg`,
-        description:
-          "Quote request and contractor matching service connecting homeowners with independent septic service providers.",
-      },
+    },
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
     },
   };
 }

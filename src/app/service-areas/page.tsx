@@ -21,6 +21,8 @@ const localServices = [
 ];
 
 const priorityLocations = [
+  "memphis",
+  "san-antonio",
   "tulsa",
   "tucson",
   "charlotte",
@@ -50,19 +52,17 @@ export default function ServiceAreasPage() {
   const featured = locations.filter((loc) => priorityLocations.includes(loc.slug)).slice(0, 8);
 
   return (
-    <main>
+    <div>
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-6xl px-4 py-12">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal-800">
             Local septic service
           </p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold tracking-tight text-slate-900">
-            Septic service areas and local quote guides
+            Find septic service in your area
           </h1>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
-            Choose your metro area to see local septic pumping, repair, emergency,
-            installation, and tank-cleaning guidance. Each location page includes
-            area-specific notes about soil, climate, access, and nearby communities.
+            Compare companies and call directly in Memphis and San Antonio. In other cities, explore local service guides and request quotes.
           </p>
           <div className="mt-7 flex flex-wrap gap-2">
             {featured.map((loc) => (
@@ -115,6 +115,6 @@ export default function ServiceAreasPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

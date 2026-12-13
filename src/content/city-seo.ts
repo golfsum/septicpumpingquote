@@ -1,4 +1,5 @@
 import { getPublishedLocations, type Location } from "@/config/locations";
+import { directoryFor } from "@/content/local-directories";
 import type { SeoPageContent } from "@/content/seo-pages";
 
 type CityServiceSlug =
@@ -17,6 +18,7 @@ function cityServicePath(loc: Location, service: CityServiceSlug) {
 }
 
 function cityHub(loc: Location): SeoPageContent {
+  const directory = directoryFor(`${loc.stateSlug}/${loc.slug}`);
   const nearby = loc.nearbyNames.slice(0, 5).join(", ");
   const serviceLinks = (
     [
@@ -44,10 +46,10 @@ function cityHub(loc: Location): SeoPageContent {
       `${loc.name} septic pumping`,
       `${loc.regionLabel} septic`,
     ],
-    title: `Septic Services in ${loc.name}, ${loc.state} | Local Quotes`,
-    metaDescription: `Compare septic pumping, emergency, repair, installation, and cleaning quotes in ${loc.name} and ${loc.regionLabel}. Local notes on soil, climate, and access.`,
-    h1: `Septic Services in ${loc.name}, ${loc.state}`,
-    intro: `Looking for septic service in ${loc.name}, ${loc.state}? ${loc.localNotes} Nearby areas often include ${nearby}. Use the quote form to describe your property and get matched with licensed local providers.`,
+    title: directory?.title ?? `Septic Service in ${loc.name}, ${loc.state} | Pumping & Repair`,
+    metaDescription: directory?.description ?? `Estimate septic pumping costs by tank size, check maintenance timing and request pumping, repair or inspection quotes in ${loc.name}, ${loc.state}.`,
+    h1: directory?.heading ?? `Septic Services in ${loc.name}, ${loc.state}`,
+    intro: directory?.intro ?? `${loc.accessNotes} Estimate the cost of pumping, check when service is due or request a quote for your ${loc.name} property.`,
     sections: [
       {
         id: "local-landscape",
@@ -73,7 +75,7 @@ function cityHub(loc: Location): SeoPageContent {
     faqs: [
       {
         question: `Is septic common in ${loc.name}?`,
-        answer: `The urban core may be largely sewered, but ${loc.regionLabel} still has many homes on septic—especially in outlying and unincorporated areas. Confirm your connection type before scheduling.`,
+        answer: `The urban core may be largely sewered, but many properties in ${loc.regionLabel} still rely on septic systems—especially in outlying and unincorporated areas. Confirm your connection type before scheduling.`,
       },
       {
         question: `What areas near ${loc.name} do you cover?`,
@@ -107,6 +109,7 @@ function cityHub(loc: Location): SeoPageContent {
 
 function cityPumping(loc: Location): SeoPageContent {
   const nearby = loc.nearbyNames.slice(0, 4).join(", ");
+  const hasDirectory = directoryFor(`${loc.stateSlug}/${loc.slug}`);
   return {
     slug: `${loc.stateSlug}/${loc.slug}/septic-pumping`,
     pageType: "city-service",
@@ -120,8 +123,12 @@ function cityPumping(loc: Location): SeoPageContent {
       `emergency septic pumping near me`,
       `${loc.regionLabel} septic pumping`,
     ],
-    title: `Septic Tank Pumping in ${loc.name}, ${loc.state} | Local Quotes`,
-    metaDescription: `Get septic tank pumping quotes in ${loc.name} and nearby ${loc.regionLabel} communities. Local notes on access, soils, and timing.`,
+    title: hasDirectory
+      ? `${loc.name} Septic Pumping | Access, Fees & Preparation`
+      : `Septic Tank Pumping in ${loc.name}, ${loc.state} | Local Quotes`,
+    metaDescription: hasDirectory
+      ? `Plan a septic pump-out in ${loc.name}. Check lid access, hose distance, service intervals and extra fees before requesting a quote.`
+      : `Get septic tank pumping quotes in ${loc.name} and nearby ${loc.regionLabel} communities. Local notes on access, soils, and timing.`,
     h1: `Septic Tank Pumping in ${loc.name}, ${loc.state}`,
     intro: `${loc.pumpingNotes} ${loc.accessNotes} Request a local quote with your ZIP, tank details if known, and urgency.`,
     sections: [

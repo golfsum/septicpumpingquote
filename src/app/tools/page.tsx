@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 
 const tools = [
   {
+    href: "/septic-tank-pumping-cost",
+    title: "Septic Pumping Cost Calculator",
+    body: "Estimate a national pumping range by capacity. Add extra charges you already know about.",
+  },
+  {
     href: "/tools/septic-pumping-frequency-calculator",
     title: "Septic Pumping Frequency Calculator",
     body: "Estimate a practical pumping interval using household size, tank size, garbage-disposal use, and occupancy.",
@@ -23,13 +28,13 @@ const tools = [
   {
     href: "/tools/septic-maintenance-schedule",
     title: "Septic Maintenance Schedule",
-    body: "Build a simple recurring checklist for pumping, inspections, filters, alarms, and water-use checks.",
+    body: "Review maintenance tasks and add your next service date to your calendar.",
   },
 ];
 
 export default function ToolsPage() {
   return (
-    <main>
+    <div>
       <section className="border-b border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-5xl px-4 py-12">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal-800">Free homeowner resources</p>
@@ -39,13 +44,13 @@ export default function ToolsPage() {
           </p>
         </div>
       </section>
-      <section className="mx-auto grid max-w-5xl gap-5 px-4 py-12 md:grid-cols-3">
+      <section className="mx-auto grid max-w-5xl gap-5 px-4 py-12 md:grid-cols-2">
         {tools.map((tool) => (
           <article key={tool.href} className="rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="text-xl font-bold text-slate-900">{tool.title}</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">{tool.body}</p>
             <Link href={tool.href} className="mt-5 inline-block font-semibold text-teal-800 hover:underline">
-              Open tool →
+              Open tool <span className="sr-only">{tool.title}</span>→
             </Link>
           </article>
         ))}
@@ -61,6 +66,6 @@ export default function ToolsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

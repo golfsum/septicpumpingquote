@@ -183,10 +183,10 @@ export function QuoteForm({
             Get septic quotes
           </h2>
           <p className="mt-1 text-sm text-slate-600">
-            No obligation. Local professionals serving your area.
+            No obligation to hire. Responses depend on provider availability.
           </p>
         </div>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
+        <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
           Step {step}/{totalSteps}
         </span>
       </div>
@@ -217,7 +217,8 @@ export function QuoteForm({
               inputMode="numeric"
               value={zip}
               onChange={(e) => setZip(e.target.value)}
-              placeholder="e.g. 85701"
+              autoComplete="postal-code"
+              placeholder="5-digit ZIP code"
               className="mt-1 w-full rounded-md border border-slate-300 px-3 py-3 text-base outline-none ring-teal-600 focus:ring-2"
             />
           </label>
@@ -442,8 +443,8 @@ export function QuoteForm({
           </div>
           <p className="text-xs text-slate-500">
             ZIP: {zip}
-            {service ? ` · Service: ${service}` : ""}
-            {urgency ? ` · Urgency: ${urgency}` : ""}
+            {service ? ` · ${SERVICE_OPTIONS.find((option) => option.slug === service)?.name ?? service}` : ""}
+            {urgency ? ` · ${URGENCY_OPTIONS.find((option) => option.value === urgency)?.label ?? urgency}` : ""}
           </p>
           <label className="flex items-start gap-2 text-sm text-slate-700">
             <input

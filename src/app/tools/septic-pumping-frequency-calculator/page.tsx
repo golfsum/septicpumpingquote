@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PumpingFrequencyCalculatorPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12">
+    <div className="mx-auto max-w-4xl px-4 py-12">
       <p className="text-sm font-semibold uppercase tracking-[0.14em] text-teal-800">Free septic calculator</p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">Septic pumping frequency calculator</h1>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">
@@ -20,6 +20,11 @@ export default function PumpingFrequencyCalculatorPage() {
       </p>
       <div className="mt-8"><PumpingFrequencyCalculator /></div>
       <section className="mt-12 space-y-6 text-slate-700">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">How to read your estimate</h2>
+          <p className="mt-3 leading-relaxed">For four people living full-time with a 1,000-gallon tank and no disposal use, this tool suggests three to five years. It starts at 4.5 years and adjusts for capacity, occupants, disposal use and seasonal use. The estimates use our planning assumptions. An inspection determines the actual timing.</p>
+          <p className="mt-3">The <a className="text-teal-800 underline" href="https://www.epa.gov/septic/how-care-your-septic-system">EPA</a> recommends an inspection at least every three years for typical household systems and generally yearly for mechanical systems. <Link className="text-teal-800 underline" href="/tools/septic-maintenance-schedule">Save an inspection reminder</Link> even if your pumping estimate is longer.</p>
+        </div>
         <div>
           <h2 className="text-2xl font-bold text-slate-900">What changes pumping frequency?</h2>
           <p className="mt-3 leading-relaxed">Tank size, number of occupants, daily water use, garbage-disposal use, and the amount of non-digestible material entering the system all change how fast sludge and scum accumulate. Smaller tanks serving larger households generally need attention sooner than oversized tanks serving one or two people.</p>
@@ -34,6 +39,6 @@ export default function PumpingFrequencyCalculatorPage() {
           <Link href="/service-areas" className="rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold">Local service areas</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

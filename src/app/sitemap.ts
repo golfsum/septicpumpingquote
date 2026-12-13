@@ -32,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     {
       url: siteConfig.url,
       changeFrequency: "weekly",
@@ -66,4 +66,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...tools,
     ...pages,
   ];
+
+  // Content release dates only. A rebuild alone does not refresh these dates.
+  const revised = new Set([
+    "", "/septic-pumping", "/septic-tank-pumping-cost", "/service-areas",
+    "/tn/memphis", "/tx/san-antonio", "/about", "/providers",
+    "/tn/memphis/septic-pumping", "/tx/san-antonio/septic-pumping",
+  ]);
+  return entries.map((entry) => {
+    const path = entry.url.slice(siteConfig.url.length);
+    return revised.has(path) || path.startsWith("/tools")
+      ? { ...entry, lastModified: "2026-12-12" }
+      : entry;
+  });
 }

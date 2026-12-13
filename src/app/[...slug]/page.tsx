@@ -30,13 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = cityLabel(page.city);
   const state = page.state?.toUpperCase();
 
-  let title = page.title.length <= 44 ? `${page.title} | ${siteConfig.name}` : page.title;
+  let title = page.title;
   let description = page.metaDescription;
 
-  if (page.pageType === "city" && city && state) {
-    title = `Septic Service in ${city}, ${state} | Local Quotes`;
-    description = `Find septic pumping, repair, cleaning, installation, and emergency service in ${city}, ${state}. Request quotes from providers serving your area.`;
-  } else if (page.pageType === "city-service" && city && state) {
+  if (page.pageType === "city-service" && page.service !== "septic-pumping" && city && state) {
     const service = page.h1.replace(` in ${city}, ${state}`, "");
     title = `${service} in ${city}, ${state} | Local Quotes`;
     description = `Request local ${page.primaryKeyword.toLowerCase()} quotes in ${city}, ${state}. Compare providers serving your area and get help based on access, urgency, and job scope.`;

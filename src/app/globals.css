@@ -28,6 +28,7 @@ h3 {
 }
 
 html {
+  scroll-padding-top: 8rem;
   scroll-behavior: smooth;
 }
 

@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = { title: "Terms of Use" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
+  title: "Terms of Use",
+};
 
 export default function TermsPage() {
   return (

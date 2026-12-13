@@ -70,7 +70,7 @@ export default function ProvidersPage() {
         <h2 className="text-2xl font-bold text-slate-900">Current priority markets</h2>
         <p className="mt-3 text-slate-600">
           We are currently prioritizing provider coverage in Tucson, Phoenix,
-          Sacramento and Colorado Springs while expanding based on homeowner search demand.
+          Sacramento, Colorado Springs, Memphis and San Antonio while expanding based on homeowner search demand.
           Providers outside these markets can still apply and will remain in our prospect queue.
         </p>
       </section>

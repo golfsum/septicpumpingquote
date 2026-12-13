@@ -141,12 +141,12 @@ const SEO_PAGES_DATA: SeoPageContent[] = [
       'how often pump septic',
       'septic maintenance',
     ],
-    title: 'Septic Tank Pumping Services | Get a Local Quote',
+    title: 'Septic Tank Pumping | Costs, Timing & Local Service',
     metaDescription:
-      'Compare septic tank pumping quotes from licensed local providers. Learn what pumping includes, recommended intervals, and signs your tank is due for service.',
+      'Estimate pumping costs by tank size, check when your tank may need service and compare local options before requesting a septic pumping quote.',
     h1: 'Septic Tank Pumping Services',
     intro:
-      'Regular septic tank pumping removes accumulated solids and scum so your system can continue separating wastewater safely. Most homes need pumping every three to five years, but heavy use, smaller tanks, or garbage disposals can shorten that interval. Pumping is preventive maintenance—not a repair—but skipping it is one of the most common causes of backups and premature drain-field failure.',
+      'Many households need a pump-out every three to five years. If you have an old service receipt, look for the tank capacity, date and any charges for digging. Use those details to plan your next visit.',
     sections: [
       {
         id: 'what-pumping-includes',
@@ -535,12 +535,12 @@ const SEO_PAGES_DATA: SeoPageContent[] = [
       'septic service cost',
       'septic pumping quote',
     ],
-    title: 'Septic Tank Pumping Cost: Compare What a Quote Includes',
+    title: 'Septic Tank Pumping Cost Calculator | Estimate by Tank Size',
     metaDescription:
-      'Understand what drives septic tank pumping cost—tank size, access, location, and add-ons. Compare quotes without relying on vague national averages.',
-    h1: 'Septic Tank Pumping Cost: Compare What the Quote Includes',
+      'Estimate septic pumping costs by tank size and extra fees. See a national budget range instantly, then compare local quotes. No phone number needed.',
+    h1: 'Septic tank pumping cost calculator',
     intro:
-      'The useful price is the total for pumping your tank under your property’s actual access conditions. Tank size, lid access, hose distance, disposal, and optional services can change the total. This page does not publish an invented national or local average. Use the scope checklist and the clearly fictional example below to compare real quotes from providers that serve your address.',
+      'Select your tank size to get a national price range. If a company gave you a separate charge for digging or extra hose, include it below. Your estimate stays in your browser.',
     sections: [
       {
         id: 'cost-drivers',
@@ -562,9 +562,9 @@ const SEO_PAGES_DATA: SeoPageContent[] = [
       },
       {
         id: 'fictional-comparison',
-        heading: 'Fictional example: compare the total, not the starting price',
+        heading: 'How extra fees can change the lower bid',
         body:
-          'These figures are invented to explain the calculation; they are not quotes or market averages. Example A lists $375 for pumping, $75 for locating access, and $40 for additional hose, totaling $490. Example B lists $480 with locating and hose access included. The lower starting price becomes $10 more for the stated scope. Confirm tank capacity, compartments, disposal, access assumptions, and possible extra charges before deciding.',
+          'Consider two hypothetical bids for the same tank. Example A lists $375 for pumping, $75 for locating access, and $40 for additional hose, totaling $490. Example B lists $480 with locating and hose access included. The lower starting price becomes $10 more for the stated scope. Confirm tank capacity, compartments, disposal, access assumptions, and possible extra charges before deciding.',
       },
       {
         id: 'saving-without-skipping',

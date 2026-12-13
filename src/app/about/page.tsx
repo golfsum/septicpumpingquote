@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
+  title: "About Septic Pumping Quote",
+};
 
 export default function AboutPage() {
   return (
@@ -18,9 +21,9 @@ export default function AboutPage() {
         connect you with independent septic professionals serving your area.
       </p>
       <p className="mt-4 text-slate-700 leading-relaxed">
-        We are starting with a focused Tucson, Arizona service cluster and
-        expanding based on real search demand and lead quality, not mass-produced
-        city pages.
+        You can use the calculators without sharing contact information. In Memphis
+        and San Antonio, we also link to independent companies using information
+        they publish. A listing is separate from participation in our quote network.
       </p>
     </div>
   );

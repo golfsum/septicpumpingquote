@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -5,6 +6,11 @@ import { siteConfig } from "@/config/site";
 import { SERVICE_OPTIONS } from "@/config/services";
 import { getPublishedLocations } from "@/config/locations";
 import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: siteConfig.url, siteName: siteConfig.name, type: "website" },
+};
 
 const howItWorks = [
   {
@@ -48,24 +54,17 @@ export default function HomePage() {
               {siteConfig.name}
             </p>
             <h1 className="mt-3 max-w-xl text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-              Request septic service quotes in your area
+              Find septic service and estimate pumping costs
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
-              Start with your ZIP code, choose the septic service you need, and share the job details once. Independent providers serving your area may contact you with availability and pricing.
+              Check a pumping price range without sharing your phone number. For a local quote, start with your ZIP code.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 text-sm text-slate-700">
-              <span className="rounded-md bg-white/80 px-3 py-1.5 ring-1 ring-slate-200">
-                Free quote request
-              </span>
-              <span className="rounded-md bg-white/80 px-3 py-1.5 ring-1 ring-slate-200">
-                No obligation to hire
-              </span>
-              <span className="rounded-md bg-white/80 px-3 py-1.5 ring-1 ring-slate-200">
-                Local provider matching
-              </span>
+            <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold">
+              <Link className="rounded-md bg-teal-700 px-4 py-3 text-white hover:bg-teal-800" href="/septic-tank-pumping-cost">Estimate pumping cost</Link>
+              <Link className="rounded-md border border-teal-800 bg-white px-4 py-3 text-teal-800" href="/service-areas">Browse service areas</Link>
             </div>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-500">
-              Need pumping, cleaning, repair, inspection, or emergency septic help? The form starts with ZIP code and only asks for the details relevant to your request.
+            <p className="mt-5 text-slate-700">
+              Call local companies directly in <Link className="font-semibold text-teal-800 underline" href="/tn/memphis">Memphis, TN</Link> or <Link className="font-semibold text-teal-800 underline" href="/tx/san-antonio">San Antonio, TX</Link>.
             </p>
           </div>
           <QuoteForm seoPageId="home" />
@@ -176,9 +175,20 @@ export default function HomePage() {
           >
             <h3 className="font-semibold">Septic tank pumping cost</h3>
             <p className="mt-2 text-sm text-slate-600">
-              What drives pricing and how to budget for routine service.
+              Estimate a national range based on capacity and any extra charges.
             </p>
           </Link>
+          {[
+            ["/tools/septic-pumping-frequency-calculator", "Pumping frequency calculator", "See how tank size and household use affect service timing."],
+            ["/tools/septic-tank-size-calculator", "Tank size calculator", "Explore a capacity range for your household."],
+            ["/tools/septic-maintenance-schedule", "Maintenance schedule", "Save a service reminder to your calendar."],
+            ["/septic-pumping", "Septic pumping guide", "Check what a visit includes and how to prepare."],
+          ].map(([href, title, summary]) => (
+            <Link key={href} href={href} className="rounded-xl border border-slate-200 p-5 hover:border-teal-600">
+              <h3 className="font-semibold">{title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{summary}</p>
+            </Link>
+          ))}
           <Link
             href="/signs-septic-tank-is-full"
             className="rounded-xl border border-slate-200 p-5 hover:border-teal-600"

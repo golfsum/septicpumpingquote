@@ -2,9 +2,9 @@ export const siteConfig = {
   name: "Septic Pumping Quote",
   domain: "septicpumpingquote.com",
   url: "https://www.septicpumpingquote.com",
-  tagline: "Request quotes from septic service professionals in your area.",
+  tagline: "Plan septic maintenance, estimate costs and request local quotes.",
   description:
-    "Get septic service quotes from local professionals. Compare pumping, repair, inspection, and emergency septic providers serving your area.",
+    "Estimate septic pumping costs, plan maintenance and find local service. Call listed companies directly in select cities or request a quote.",
   primaryCta: "Get Septic Quotes",
   secondaryCta: "Find Septic Service Near You",
   email: "hello@septicpumpingquote.com",
