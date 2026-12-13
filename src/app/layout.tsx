@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { AnalyticsScripts } from "@/components/seo/AnalyticsScripts";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const display = Fraunces({
+const display = localFont({
   variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  src: "../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
+  weight: "400 700",
+  display: "swap",
 });
 
-const sans = Source_Sans_3({
+const sans = localFont({
   variable: "--font-source-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  src: "../../node_modules/@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2",
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
