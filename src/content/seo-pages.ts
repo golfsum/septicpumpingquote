@@ -1,4 +1,5 @@
 import { SERVICES } from '@/config/services';
+import { getLocation } from '@/config/locations';
 import { buildGeneratedCitySeoPages } from '@/content/city-seo';
 
 export type SeoPageContent = {
@@ -1410,7 +1411,19 @@ const SEO_PAGES_DATA: SeoPageContent[] = [
 export const SEO_PAGES: SeoPageContent[] = [
   ...SEO_PAGES_DATA,
   ...buildGeneratedCitySeoPages(),
-];
+].map((page) => {
+  if (page.pageType !== 'city' || !page.city || !page.state) return page;
+
+  const cityName = getLocation(page.city)?.name ??
+    page.city.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  const cityLabel = `${cityName}, ${page.state.toUpperCase()}`;
+
+  return {
+    ...page,
+    title: `Septic Tank Pumping & Repair in ${cityLabel} | Find Local Pros`,
+    metaDescription: `Find local septic tank pumping, cleaning, and repair services in ${cityLabel}. Request quotes and compare your options to find the right provider for your needs.`,
+  };
+});
 
 export function getSeoPage(slug: string): SeoPageContent | undefined {
   return SEO_PAGES.find((page) => page.slug === slug);
